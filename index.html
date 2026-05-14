@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pezzella Publicidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:       #0e1f3d;
+  --blue-mid:   #16305e;
+  --blue-light: #1e4080;
+  --red:        #c8182a;
+  --red-light:  #e01e2e;
+  --red-dark:   #9e1020;
+  --white:      #ffffff;
+  --off:        #f4f5f7;
+  --gray-light: #7a8499;
+  --gray-mid:   #4a5568;
+  --border:     rgba(14,31,61,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--blue);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── SPLASH ── */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: splashIn 0.8s ease both;
+}
+
+@keyframes splashIn {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.splash-svg {
+  width: 130px;
+  height: 130px;
+  animation: splashPulse 2s ease-in-out infinite;
+}
+
+@keyframes splashPulse {
+  0%, 100% { filter: drop-shadow(0 0 0px rgba(200,24,42,0)); }
+  50%       { filter: drop-shadow(0 0 28px rgba(200,24,42,0.55)); }
+}
+
+.splash-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  letter-spacing: 12px;
+  color: var(--white);
+  animation: splashIn 0.8s 0.2s ease both;
+}
+
+.splash-sub {
+  font-size: 11px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  margin-top: -1rem;
+  animation: splashIn 0.8s 0.3s ease both;
+}
+
+.splash-bar {
+  width: 180px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  animation: splashIn 0.8s 0.4s ease both;
+}
+
+.splash-bar-fill {
+  height: 100%;
+  background: var(--red);
+  width: 0%;
+  animation: loadBar 2s 0.5s ease forwards;
+}
+
+@keyframes loadBar {
+  0%   { width: 0%; }
+  60%  { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 3rem;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 20px rgba(14,31,61,0.06);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-svg { width: 36px; height: 36px; }
+
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+.nav-logo-text span:first-child {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 3px; color: var(--blue);
+}
+.nav-logo-text span:last-child {
+  font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gray-light);
+}
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--gray-mid); text-decoration: none;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-cta {
+  background: var(--red) !important; color: var(--white) !important;
+  padding: 8px 22px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-cta:hover { background: var(--red-light) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--blue);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 3rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 550px; height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,24,42,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--red);
+}
+
+.hero-ticker {
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  padding: 9px 0;
+}
+
+.ticker-inner {
+  display: flex; gap: 3rem;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ticker-inner span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.ticker-inner span.accent { color: var(--red); }
+
+.hero-left { position: relative; z-index: 2; text-align: center; }
+
+.hero-logo-mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s ease forwards;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 0.92; letter-spacing: 2px; color: var(--white);
+  margin-bottom: 1.75rem;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s ease forwards;
+}
+.hero-title em { font-style: normal; color: var(--red); display: block; }
+
+.hero-desc {
+  font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.5);
+  max-width: 360px; margin: 0 auto 2.5rem; text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s ease forwards;
+}
+
+.hero-actions {
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.btn-primary {
+  background: var(--red); color: var(--white); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 13px 28px;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--red-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: var(--white); }
+.btn-ghost::after { content: '→'; font-size: 18px; transition: transform 0.2s; }
+.btn-ghost:hover::after { transform: translateX(4px); }
+
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;
+  padding-left: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s ease forwards;
+}
+
+.hero-img-main {
+  width: 100%; max-width: 440px; height: 330px;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%);
+  border: 2px solid rgba(255,255,255,0.06);
+}
+
+.hero-img-small {
+  width: 56%; height: 150px; object-fit: cover;
+  align-self: flex-start; margin-top: -52px; margin-left: 2rem;
+  border: 3px solid var(--red);
+}
+
+.hero-stat { position: absolute; bottom: 5.5rem; right: 2rem; text-align: right; }
+.hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; color: var(--red); }
+.hero-stat-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+
+/* ── SECTIONS ── */
+section { padding: 6.5rem 3rem; }
+
+.section-label {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content: ''; display: block; width: 34px; height: 2px; background: var(--red); }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 0.92; letter-spacing: 1px; color: var(--blue); margin-bottom: 1.5rem;
+}
+
+/* ── QUIENES ── */
+#quienes {
+  background: var(--off);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+
+.quienes-img-wrap { position: relative; }
+.quienes-img { width: 100%; height: 500px; object-fit: cover; filter: contrast(1.05); }
+
+.quienes-overlay {
+  position: absolute; bottom: 0; left: -2rem;
+  background: var(--red); padding: 1.5rem 2rem;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 93% 100%, 0 100%);
+}
+.quienes-overlay strong {
+  font-family: 'Bebas Neue', sans-serif; font-size: 38px; display: block; line-height: 1; color: var(--white);
+}
+.quienes-overlay span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+
+.quienes-body { font-size: 16px; line-height: 1.9; color: var(--gray-mid); margin-bottom: 1.75rem; }
+
+.quienes-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.pillar { border-left: 3px solid var(--red); padding-left: 1rem; }
+.pillar strong {
+  display: block; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: 1px; color: var(--blue); margin-bottom: 3px; text-transform: uppercase;
+}
+.pillar span { font-size: 13px; color: var(--gray-light); line-height: 1.5; }
+
+/* ── SERVICIOS ── */
+#servicios { background: var(--white); }
+
+.servicios-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+
+.servicios-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+}
+
+.servicio-card {
+  background: var(--white); padding: 2.5rem 2rem;
+  position: relative; overflow: hidden; transition: background 0.3s; cursor: default;
+}
+.servicio-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+.servicio-card:hover { background: var(--off); }
+.servicio-card:hover::after { transform: scaleX(1); }
+
+.servicio-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 42px;
+  color: rgba(14,31,61,0.06); line-height: 1; margin-bottom: 0.75rem; transition: color 0.3s;
+}
+.servicio-card:hover .servicio-num { color: rgba(200,24,42,0.1); }
+
+.servicio-icon { width: 38px; height: 38px; margin-bottom: 1.25rem; color: var(--red); }
+
+.servicio-name {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700;
+  letter-spacing: 1px; color: var(--blue); margin-bottom: 0.75rem; text-transform: uppercase;
+}
+.servicio-desc { font-size: 14px; line-height: 1.8; color: var(--gray-light); }
+
+.servicio-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1.25rem; }
+.servicio-tag {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue); background: var(--off); border: 1px solid var(--border); padding: 3px 10px;
+}
+
+/* ── PORTFOLIO ── */
+#portfolio { background: var(--blue); }
+#portfolio .section-label { color: var(--red); }
+#portfolio .section-title { color: var(--white); }
+
+.portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+.portfolio-filters { display: flex; gap: 1rem; }
+
+.filter-btn {
+  background: none; border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.42);
+  font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 7px 16px; cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { border-color: var(--red); color: var(--red); }
+
+.portfolio-masonry { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+
+.port-item { position: relative; overflow: hidden; cursor: pointer; }
+/* Row pattern repeats every 6 items */
+/* Items 1,7,13,19,25: big left */
+.port-item:nth-child(6n+1) { grid-column: span 7; grid-row: span 2; height: 540px; }
+/* Items 2,8,14,20,26: right top */
+.port-item:nth-child(6n+2) { grid-column: span 5; height: 260px; }
+/* Items 3,9,15,21,27: right bottom */
+.port-item:nth-child(6n+3) { grid-column: span 5; height: 260px; }
+/* Items 4,10,16,22,28: thirds */
+.port-item:nth-child(6n+4) { grid-column: span 4; height: 360px; }
+.port-item:nth-child(6n+5) { grid-column: span 4; height: 360px; }
+.port-item:nth-child(6n+6) { grid-column: span 4; height: 360px; }
+
+.port-item img {
+  width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05);
+  transition: transform 0.6s ease;
+}
+.port-item:hover img { transform: scale(1.06); }
+
+.port-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,31,61,0.92) 0%, transparent 55%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.port-item:hover .port-overlay { opacity: 1; }
+
+.port-cat { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.port-title { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 1px; color: var(--white); }
+
+/* ── CONTACTO ── */
+#contacto { background: var(--off); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+#contacto .section-title { color: var(--blue); }
+
+.contacto-body { font-size: 16px; line-height: 1.9; color: var(--gray-mid); margin-top: 1rem; max-width: 370px; }
+.contacto-info { margin-top: 2.5rem; }
+
+.contacto-item { display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.75rem; }
+.contacto-icon {
+  width: 44px; height: 44px; background: var(--white); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--red);
+}
+.contacto-item-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 4px; }
+.contacto-item-value { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 600; color: var(--blue); }
+
+.contacto-form {
+  background: var(--white); padding: 2.75rem; border: 1px solid var(--border);
+  box-shadow: 0 4px 40px rgba(14,31,61,0.06);
+}
+
+.form-row { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 8px; }
+
+.form-input, .form-textarea, .form-select {
+  width: 100%; background: var(--off); border: 1px solid var(--border);
+  color: var(--blue); font-family: 'Barlow', sans-serif; font-size: 15px;
+  padding: 11px 14px; outline: none; transition: border-color 0.2s; appearance: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--red); background: var(--white); }
+.form-textarea { min-height: 108px; resize: vertical; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-submit {
+  width: 100%; background: var(--red); color: var(--white); border: none;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 15px; cursor: pointer; transition: background 0.2s, transform 0.2s;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+.form-submit:hover { background: var(--red-light); transform: translateY(-2px); }
+
+/* ── CHATBOT ── */
+#chatbot-trigger { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; }
+
+.chat-bubble-btn {
+  width: 56px; height: 56px; background: #25D366; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.2s, transform 0.2s; position: relative;
+  box-shadow: 0 4px 24px rgba(14,31,61,0.3);
+}
+.chat-bubble-btn:hover { background: #1ebe5d; transform: scale(1.05); }
+
+.chat-pulse {
+  position: absolute; top: -3px; right: -3px;
+  width: 11px; height: 11px; background: #22c55e; border-radius: 50%;
+  border: 2px solid var(--white); animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.2); }
+}
+
+#chatbot-window {
+  position: fixed; bottom: 5.5rem; right: 2rem; width: 360px;
+  background: var(--white); border: 1px solid var(--border); z-index: 199;
+  display: none; flex-direction: column; max-height: 520px;
+  box-shadow: 0 20px 60px rgba(14,31,61,0.18);
+}
+#chatbot-window.open { display: flex; }
+
+.chat-header {
+  background: var(--blue); padding: 1rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 97% 100%, 0 100%);
+}
+.chat-header-info { display: flex; align-items: center; gap: 10px; }
+.chat-avatar {
+  width: 34px; height: 34px; background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: white;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.chat-header-name { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 1px; color: white; display: block; }
+.chat-header-status { font-size: 11px; color: rgba(255,255,255,0.55); }
+.chat-close { background: none; border: none; color: rgba(255,255,255,0.65); cursor: pointer; font-size: 20px; line-height: 1; transition: color 0.2s; }
+.chat-close:hover { color: white; }
+
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 1.25rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  background: var(--off); min-height: 280px; max-height: 320px;
+}
+.chat-messages::-webkit-scrollbar { width: 3px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--border); }
+
+.msg { max-width: 85%; animation: msgIn 0.3s ease; }
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.msg.bot  { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+.msg-bubble { padding: 10px 14px; font-size: 14px; line-height: 1.6; }
+.msg.bot .msg-bubble  { background: var(--white); color: var(--blue); border: 1px solid var(--border); border-radius: 0 8px 8px 8px; }
+.msg.user .msg-bubble { background: var(--blue); color: white; border-radius: 8px 0 8px 8px; }
+.msg-time { font-size: 10px; color: var(--gray-light); margin-top: 4px; padding: 0 2px; }
+.msg.user .msg-time { text-align: right; }
+
+.chat-typing { align-self: flex-start; display: none; }
+.chat-typing.show { display: flex; }
+.typing-dots {
+  display: flex; gap: 4px; padding: 12px 14px;
+  background: var(--white); border: 1px solid var(--border); border-radius: 0 8px 8px 8px;
+}
+.typing-dots span {
+  width: 6px; height: 6px; background: var(--red); border-radius: 50%;
+  animation: dot 1.4s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+
+.chat-quick {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 0.75rem 1.25rem; background: var(--white); border-top: 1px solid var(--border);
+}
+.quick-btn {
+  background: none; border: 1px solid var(--border); color: var(--blue);
+  font-size: 11px; letter-spacing: 1px; padding: 5px 10px; cursor: pointer;
+  transition: all 0.2s; font-family: 'Barlow', sans-serif;
+}
+.quick-btn:hover { border-color: var(--red); color: var(--red); }
+
+.chat-input-area { display: flex; border-top: 1px solid var(--border); }
+#chat-input {
+  flex: 1; background: var(--white); border: none; color: var(--blue);
+  font-family: 'Barlow', sans-serif; font-size: 14px;
+  padding: 14px 16px; outline: none; resize: none; height: 52px;
+}
+#chat-input::placeholder { color: var(--gray-light); }
+.chat-send {
+  background: var(--red); border: none; color: white; padding: 0 18px;
+  cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.chat-send:hover { background: var(--red-light); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--blue); border-top: 3px solid var(--red);
+  padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.38); letter-spacing: 1px; }
+.footer-social { display: flex; gap: 1rem; }
+.social-link {
+  width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; color: rgba(255,255,255,0.42); transition: all 0.2s;
+}
+.social-link:hover { border-color: var(--red); color: var(--red); }
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── HAMBURGER ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 101;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--blue);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  /* NAV */
+  nav { padding: 0.85rem 1.25rem; }
+  .nav-hamburger { display: flex; }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(14,31,61,0.97);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    list-style: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .nav-links.open { opacity: 1; pointer-events: all; }
+  .nav-links a {
+    font-size: 22px !important;
+    letter-spacing: 4px !important;
+    color: rgba(255,255,255,0.8) !important;
+  }
+  .nav-links a:hover { color: var(--white) !important; }
+  .nav-cta {
+    background: var(--red) !important;
+    color: var(--white) !important;
+    padding: 12px 28px !important;
+    font-size: 14px !important;
+  }
+
+  /* HERO */
+  #hero {
+    grid-template-columns: 1fr;
+    padding: 6rem 1.25rem 9rem;
+  }
+  .hero-right { display: none; }
+  .hero-title { font-size: clamp(32px, 8vw, 48px); }
+
+  /* SECTIONS */
+  section { padding: 4rem 1.25rem; }
+
+  /* QUIENES */
+  #quienes { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.25rem; }
+  .quienes-img { height: 280px; }
+  .quienes-pillars { grid-template-columns: 1fr; }
+
+  /* SERVICIOS */
+  #servicios { padding: 4rem 1.25rem; }
+  .servicios-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .servicios-grid { grid-template-columns: 1fr; }
+
+  /* PORTFOLIO */
+  #portfolio { padding: 4rem 1.25rem; }
+  .portfolio-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .portfolio-masonry { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .port-item { grid-column: auto !important; height: 180px !important; grid-row: auto !important; }
+  .portfolio-filters { flex-wrap: wrap; gap: 0.5rem; }
+
+  /* CONTACTO */
+  #contacto { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.25rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .contacto-form { padding: 1.75rem 1.25rem; }
+
+  /* FOOTER */
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.25rem; }
+
+  /* CHATBOT — mobile full-width */
+  #chatbot-trigger {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+  #chatbot-window {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 5rem;
+    width: auto;
+    max-height: 75vh;
+  }
+  .chat-messages {
+    min-height: 200px;
+    max-height: calc(75vh - 200px);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">
+    <img class="splash-svg" src="img/logofondoazul.png" alt="Pezzella Publicidad" style="width:280px;height:auto;" />
+
+  </div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="img/logo.png" alt="Pezzella Publicidad" style="height:38px;width:auto;display:block;"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="nav-logo-text" style="display:none;">
+      <span>PEZZELLA</span>
+      <span>Publicidad</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#quienes" onclick="closeMenu()">Quiénes somos</a></li>
+    <li><a href="#servicios" onclick="closeMenu()">Servicios</a></li>
+    <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
+    <li><a href="#contacto" class="nav-cta" onclick="closeMenu()">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-logo-mark">
+      <img src="img/logofondoazul.png" alt="Pezzella Publicidad" style="height:72px;width:auto;display:block;" />
+    </div>
+    <h1 class="hero-title">
+      Tu marca en la
+      <em>calle.</em>
+    </h1>
+    <p class="hero-desc">
+      Cartelería de vía pública, adhesivos, ploteos, vidrieras y más. Hacemos que tu mensaje llegue donde tiene que estar.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">Ver trabajos</a>
+      <a href="#contacto" class="btn-ghost">Solicitar presupuesto</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img class="hero-img-main"
+      src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80"
+      alt="Cartelería exterior" />
+    <img class="hero-img-small"
+      src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&q=80"
+      alt="Ploteo vehicular" />
+    <div class="hero-stat">
+      <div class="hero-stat-num">15+</div>
+      <div class="hero-stat-label">Años de experiencia</div>
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span>Cartelería vía pública</span><span class="accent">·</span>
+      <span>Adhesivos</span><span class="accent">·</span>
+      <span>Microperforados</span><span class="accent">·</span>
+      <span>Ploteos</span><span class="accent">·</span>
+      <span>Vidrieras</span><span class="accent">·</span>
+      <span>Banners</span><span class="accent">·</span>
+      <span>Stickers</span><span class="accent">·</span>
+      <span>Letras corpóreas</span><span class="accent">·</span>
+      <span>Ruteros</span><span class="accent">·</span>
+      <span>Inmobiliarias</span><span class="accent">·</span>
+      <span>Cartelería vía pública</span><span class="accent">·</span>
+      <span>Adhesivos</span><span class="accent">·</span>
+      <span>Microperforados</span><span class="accent">·</span>
+      <span>Ploteos</span><span class="accent">·</span>
+      <span>Vidrieras</span><span class="accent">·</span>
+      <span>Banners</span><span class="accent">·</span>
+      <span>Stickers troquelados</span><span class="accent">·</span>
+      <span>Letras corpóreas</span><span class="accent">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUIENES SOMOS -->
+<section id="quienes">
+  <div class="quienes-img-wrap fade-up">
+    <img class="quienes-img"
+      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80"
+      alt="Equipo Pezzella Publicidad" />
+    <div class="quienes-overlay">
+      <strong>15+</strong>
+      <span>Años en el mercado</span>
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="section-label">Quiénes somos</div>
+    <h2 class="section-title">Impacto visual.<br>Resultados reales.</h2>
+    <p class="quienes-body">
+      Somos una empresa especializada en publicidad exterior con más de 15 años de experiencia en el mercado argentino. Trabajamos con particulares, inmobiliarias, comercios y empresas de todos los rubros para dar vida a sus mensajes en el espacio público.
+    </p>
+    <p class="quienes-body">
+      Nuestro equipo combina creatividad y precisión técnica para entregar productos de la más alta calidad, desde un simple sticker hasta una gran instalación de cartelería urbana.
+    </p>
+    <div class="quienes-pillars">
+      <div class="pillar"><strong>Calidad garantizada</strong><span>Materiales premium y acabados de nivel profesional</span></div>
+      <div class="pillar"><strong>Presupuesto sin cargo</strong><span>Te asesoramos y cotizamos sin compromiso</span></div>
+      <div class="pillar"><strong>Entrega puntual</strong><span>Cumplimos los plazos acordados siempre</span></div>
+      <div class="pillar"><strong>Cobertura total</strong><span>Trabajamos en todo el territorio nacional</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <div>
+      <div class="section-label">Lo que hacemos</div>
+      <h2 class="section-title">Servicios</h2>
+    </div>
+    <p style="font-size:15px;color:var(--gray-light);max-width:270px;line-height:1.8;">Soluciones completas de comunicación visual para cualquier necesidad</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">01</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="10" width="36" height="24" rx="2"/><path d="M14 34L14 38M30 34L30 38M8 38L36 38"/><path d="M12 18L32 18M12 24L24 24"/>
+      </svg>
+      <div class="servicio-name">Cartelería Vía Pública</div>
+      <p class="servicio-desc">Carteles para particulares, inmobiliarias y empresas. Ruteros, banners y toda la gama de publicidad exterior de alto impacto.</p>
+      <div class="servicio-tags"><span class="servicio-tag">Particulares</span><span class="servicio-tag">Inmobiliarias</span><span class="servicio-tag">Ruteros</span></div>
+    </div>
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">02</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 8L36 8L36 36L8 36Z"/><path d="M14 14L30 14M14 20L30 20M14 26L22 26"/><path d="M32 28L40 36M36 28L36 32L32 32"/>
+      </svg>
+      <div class="servicio-name">Adhesivos & Ploteos</div>
+      <p class="servicio-desc">Adhesivos de todo tipo, microperforados para vidrieras y ploteos vehiculares con vinilo de primera calidad.</p>
+      <div class="servicio-tags"><span class="servicio-tag">Adhesivos</span><span class="servicio-tag">Microperforados</span><span class="servicio-tag">Ploteos</span></div>
+    </div>
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">03</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="8" width="36" height="28" rx="2"/><path d="M4 16L40 16"/><circle cx="10" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 24L32 24M16 30L28 30"/>
+      </svg>
+      <div class="servicio-name">Vidrieras & Banners</div>
+      <p class="servicio-desc">Decoración y publicidad en vidrieras comerciales, banners de lona, stickers y troquelados para todo tipo de superficies.</p>
+      <div class="servicio-tags"><span class="servicio-tag">Vidrieras</span><span class="servicio-tag">Banners</span><span class="servicio-tag">Troquelados</span></div>
+    </div>
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">04</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 32L8 16Q8 8 16 8L28 8Q36 8 36 16L36 32"/><path d="M4 32L40 32"/><path d="M14 20Q14 14 22 14Q30 14 30 20"/>
+      </svg>
+      <div class="servicio-name">Letras Corpóreas</div>
+      <p class="servicio-desc">Letras y logos en relieve para locales y fachadas. Materiales como PVC, acrílico, aluminio y acero inoxidable.</p>
+      <div class="servicio-tags"><span class="servicio-tag">PVC</span><span class="servicio-tag">Acrílico</span><span class="servicio-tag">Aluminio</span></div>
+    </div>
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">05</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M10 10L34 10L40 22L34 34L10 34L4 22Z"/><circle cx="22" cy="22" r="6"/>
+      </svg>
+      <div class="servicio-name">Stickers Troquelados</div>
+      <p class="servicio-desc">Stickers personalizados con cualquier forma gracias al troquelado. Ideales para promociones, productos y marquetería.</p>
+      <div class="servicio-tags"><span class="servicio-tag">Personalizados</span><span class="servicio-tag">Cualquier forma</span></div>
+    </div>
+    <div class="servicio-card fade-up">
+      <div class="servicio-num">06</div>
+      <svg class="servicio-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="22" cy="22" r="16"/><path d="M22 6L22 38M6 22L38 22"/><path d="M10 10L34 34M34 10L10 34"/>
+      </svg>
+      <div class="servicio-name">Diseño & Asesoría</div>
+      <p class="servicio-desc">Servicio integral de diseño gráfico y asesoramiento para que tu comunicación visual sea coherente y efectiva.</p>
+      <div class="servicio-tags"><span class="servicio-tag">Diseño</span><span class="servicio-tag">Asesoría</span><span class="servicio-tag">Sin cargo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label">Nuestros trabajos</div>
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" onclick="filterPortfolio('todo', this)">Todo</button>
+      <button class="filter-btn" onclick="filterPortfolio('Vía pública', this)">Vía pública</button>
+      <button class="filter-btn" onclick="filterPortfolio('Ploteo', this)">Ploteos</button>
+      <button class="filter-btn" onclick="filterPortfolio('Vidrieras', this)">Vidrieras</button>
+      <button class="filter-btn" onclick="filterPortfolio('Banners', this)">Banners</button>
+      <button class="filter-btn" onclick="filterPortfolio('Inmobiliarias', this)">Inmobiliarias</button>
+    </div>
+  </div>
+    <div class="portfolio-masonry" id="portfolio-grid">
+    <div class="port-item">
+      <img src="img/01.jpg" alt="Campaña publicitaria" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Campaña publicitaria</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/02.jpg" alt="Flota corporativa" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Ploteo vehicular</div>
+        <div class="port-title">Flota corporativa</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/03.jpg" alt="Decoración comercial" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vidrieras</div>
+        <div class="port-title">Decoración comercial</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/04.jpg" alt="Evento corporativo" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Banners</div>
+        <div class="port-title">Evento corporativo</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/05.jpg" alt="Fachada local" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Letras corpóreas</div>
+        <div class="port-title">Fachada local</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/06.jpg" alt="Señalética" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Adhesivos</div>
+        <div class="port-title">Señalética</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/07.jpg" alt="Rutero ruta nacional" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Rutero ruta nacional</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/08.jpg" alt="Cartel inmobiliaria" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Inmobiliarias</div>
+        <div class="port-title">Cartel inmobiliaria</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/09.jpg" alt="Ploteo full body" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Ploteo vehicular</div>
+        <div class="port-title">Ploteo full body</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/10.jpg" alt="Packaging personalizado" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Stickers</div>
+        <div class="port-title">Packaging personalizado</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/11.jpg" alt="Campaña institucional" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Campaña institucional</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/12.jpg" alt="Stand feria" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Banners</div>
+        <div class="port-title">Stand feria</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/13.jpg" alt="Vidriera shopping" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vidrieras</div>
+        <div class="port-title">Vidriera shopping</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/14.jpg" alt="Logo en relieve" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Letras corpóreas</div>
+        <div class="port-title">Logo en relieve</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/15.jpg" alt="Microperforado vidriera" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Adhesivos</div>
+        <div class="port-title">Microperforado vidriera</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/16.jpg" alt="Camión publicitario" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Ploteo vehicular</div>
+        <div class="port-title">Camión publicitario</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/17.jpg" alt="Cartel luminoso" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Cartel luminoso</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/18.jpg" alt="Frente emprendimiento" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Inmobiliarias</div>
+        <div class="port-title">Frente emprendimiento</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/19.jpg" alt="Troquelados promo" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Stickers</div>
+        <div class="port-title">Troquelados promo</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/20.jpg" alt="Banner lona gran formato" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Banners</div>
+        <div class="port-title">Banner lona gran formato</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/21.jpg" alt="Ploteo integral local" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vidrieras</div>
+        <div class="port-title">Ploteo integral local</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/22.jpg" alt="Medianera urbana" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Medianera urbana</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/23.jpg" alt="Marquesina acero" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Letras corpóreas</div>
+        <div class="port-title">Marquesina acero</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/24.jpg" alt="Vinilo decorativo" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Adhesivos</div>
+        <div class="port-title">Vinilo decorativo</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/25.jpg" alt="Moto delivery" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Ploteo vehicular</div>
+        <div class="port-title">Moto delivery</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/26.jpg" alt="Telón escenario" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Banners</div>
+        <div class="port-title">Telón escenario</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/27.jpg" alt="Cartel obra en pozo" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Inmobiliarias</div>
+        <div class="port-title">Cartel obra en pozo</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/28.jpg" alt="Sticker rectangular" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Stickers</div>
+        <div class="port-title">Sticker rectangular</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/29.jpg" alt="Panel ruta" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Vía pública</div>
+        <div class="port-title">Panel ruta</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="img/30.jpg" alt="Letras iluminadas" loading="lazy" />
+      <div class="port-overlay">
+        <div class="port-cat">Letras corpóreas</div>
+        <div class="port-title">Letras iluminadas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="fade-up">
+    <div class="section-label">Hablemos</div>
+    <h2 class="section-title">Pedí tu<br>presupuesto</h2>
+    <p class="contacto-body">Contanos tu proyecto y te respondemos a la brevedad con el mejor precio y asesoramiento personalizado.</p>
+    <div class="contacto-info">
+      <div class="contacto-item">
+        <div class="contacto-icon">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63 2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 6.91a16 16 0 006 6l1.08-1.08a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contacto-item-label">WhatsApp</div>
+          <div class="contacto-item-value">+54 9 11 5956-0072</div>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contacto-item-label">Instagram</div>
+          <div class="contacto-item-value">@pezzella_publicidad</div>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contacto-item-label">Ubicación</div>
+          <div class="contacto-item-value">Buenos Aires, Argentina</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contacto-form fade-up">
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Nombre</label><input type="text" class="form-input" placeholder="Tu nombre" /></div>
+      <div class="form-row"><label class="form-label">Empresa</label><input type="text" class="form-input" placeholder="Empresa (opcional)" /></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Teléfono</label><input type="tel" class="form-input" placeholder="+54 11 ..." /></div>
+      <div class="form-row"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="tu@email.com" /></div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Tipo de servicio</label>
+      <select class="form-select">
+        <option value="" disabled selected>Seleccioná un servicio</option>
+        <option>Cartelería vía pública</option>
+        <option>Adhesivos / Microperforados</option>
+        <option>Ploteos vehiculares</option>
+        <option>Vidrieras / Banners</option>
+        <option>Stickers troquelados</option>
+        <option>Letras corpóreas</option>
+        <option>Otro</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Contanos tu proyecto</label>
+      <textarea class="form-textarea" placeholder="Describí lo que necesitás: tamaño, cantidad, materiales, plazos..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleFormSubmit(this)">Enviar consulta</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Pezzella Publicidad · Buenos Aires, Argentina</div>
+  <div class="footer-social">
+    <a class="social-link" href="https://www.instagram.com/pezzella_publicidad" target="_blank" title="Instagram">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </a>
+    <a class="social-link" href="#" target="_blank" title="Facebook">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+      </svg>
+    </a>
+    <a class="social-link" href="https://wa.me/5491159560072" target="_blank" title="WhatsApp">
+      <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div id="chatbot-trigger">
+  <button class="chat-bubble-btn" onclick="toggleChat()" title="Chateá con nosotros">
+    <svg id="chat-icon-open" width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+    <svg id="chat-icon-close" width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+    <div class="chat-pulse"></div>
+  </button>
+</div>
+
+<div id="chatbot-window">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">P</div>
+      <div>
+        <span class="chat-header-name">Pezzella Publicidad</span>
+        <span class="chat-header-status">● En línea · Respondemos al instante</span>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">
+      <div class="msg-bubble">¡Hola! 👋 Soy el asistente de <strong>Pezzella Publicidad</strong>. ¿En qué te podemos ayudar hoy? Podés preguntarme sobre precios, materiales, tiempos de entrega o cualquier servicio.</div>
+      <div class="msg-time">Ahora</div>
+    </div>
+  </div>
+  <div class="chat-quick">
+    <button class="quick-btn" onclick="sendQuick('¿Qué servicios ofrecen?')">Servicios</button>
+    <button class="quick-btn" onclick="sendQuick('Quiero pedir un presupuesto')">Presupuesto</button>
+    <button class="quick-btn" onclick="sendQuick('¿Cuánto tarda la entrega?')">Tiempos de entrega</button>
+  </div>
+  <div class="chat-input-area">
+    <textarea id="chat-input" placeholder="Escribí tu consulta..." rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
+    <button class="chat-send" onclick="sendMessage()">
+      <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // HAMBURGER MENU
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const links = document.getElementById('nav-links');
+    const btn = document.getElementById('nav-hamburger');
+    links.classList.toggle('open', menuOpen);
+    btn.classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : 'auto';
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('nav-links').classList.remove('open');
+    document.getElementById('nav-hamburger').classList.remove('open');
+    document.body.style.overflow = 'auto';
+  }
+
+  // SPLASH
+  document.body.style.overflow = 'hidden';
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('splash').classList.add('hide');
+      setTimeout(() => document.body.style.overflow = 'auto', 700);
+    }, 2700);
+  });
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // PORTFOLIO FILTERS
+  function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const items = document.querySelectorAll('.port-item');
+    items.forEach(item => {
+      const itemCat = item.querySelector('.port-cat').textContent;
+      if (cat === 'todo' || itemCat.includes(cat)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // FORM
+  function handleFormSubmit(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Mensaje enviado';
+      btn.style.background = '#16a34a';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.disabled = false; }, 3000);
+    }, 1500);
+  }
+
+  // CHATBOT — reglas locales, sin API
+  let chatOpen = false;
+
+  // Estado del flujo de presupuesto
+  const presup = { activo: false, paso: 0, datos: {} };
+
+  const SERVICIOS_MSG = `¡Claro! Esto es lo que hacemos 👇<br><br>
+📌 <strong>Cartelería vía pública</strong> — Carteles para particulares, inmobiliarias y ruteros<br>
+🚗 <strong>Ploteos vehiculares</strong> — Autos, camionetas y camiones con vinilo de alta calidad<br>
+🪟 <strong>Adhesivos y microperforados</strong> — Para vidrieras y locales comerciales<br>
+🏬 <strong>Vidrieras y banners</strong> — Lonas, telas y banners de todo tipo<br>
+✂️ <strong>Stickers troquelados</strong> — Cualquier forma, personalizados al 100%<br>
+🔤 <strong>Letras corpóreas</strong> — En PVC, acrílico, aluminio o acero inoxidable<br>
+🎨 <strong>Diseño gráfico</strong> — Te ayudamos con el diseño sin cargo adicional<br><br>
+¿Te gustaría pedir un presupuesto?`;
+
+  const ENTREGA_MSG = `⏱️ El plazo estándar de producción y entrega es de <strong>7 a 10 días hábiles</strong>, dependiendo del tipo de trabajo y la cantidad.<br><br>¿Necesitás algo con urgencia? Contanos tu caso y vemos cómo ayudarte.`;
+
+  const PASOS_PRESUP = [
+    '¡Perfecto, con gusto te ayudamos con el presupuesto! 😊<br><br>Para darte un precio exacto necesito unos datos. Primera pregunta:<br><br>📦 <strong>¿Qué tipo de producto o servicio necesitás?</strong><br><small>Ej: banner, cartel vía pública, ploteo de auto, sticker, letras corpóreas, etc.</small>',
+    '¡Anotado! Ahora dime:<br><br>📐 <strong>¿Cuáles son las medidas aproximadas?</strong><br><small>Indicá alto x ancho en cm o metros. Ej: 1m x 2m</small>',
+    'Perfecto. ¿Y cuántas unidades necesitás?<br><br>🔢 <strong>¿Cuántas unidades o piezas?</strong><br><small>Ej: 1 unidad, 10 stickers, 3 carteles, etc.</small>',
+    '¡Casi listo! Una última pregunta:<br><br>🎨 <strong>¿Tenés el diseño listo o necesitás que lo hagamos nosotros?</strong>',
+  ];
+
+  function respuestaBot(texto) {
+    const t = texto.toLowerCase();
+
+    // Flujo presupuesto activo
+    if (presup.activo) {
+      if (presup.paso === 1) presup.datos.producto = texto;
+      if (presup.paso === 2) presup.datos.medidas = texto;
+      if (presup.paso === 3) presup.datos.cantidad = texto;
+      if (presup.paso === 4) {
+        presup.datos.diseno = texto;
+        presup.activo = false;
+        const wa_msg = encodeURIComponent(
+          `Hola! Quiero pedir un presupuesto:
+` +
+          `- Producto: ${presup.datos.producto}
+` +
+          `- Medidas: ${presup.datos.medidas}
+` +
+          `- Cantidad: ${presup.datos.cantidad}
+` +
+          `- Diseño: ${presup.datos.diseno}`
+        );
+        return `¡Genial, ya tenemos todo lo que necesitamos! 🎉<br><br>
+<strong>Resumen de tu consulta:</strong><br>
+📦 Producto: ${presup.datos.producto}<br>
+📐 Medidas: ${presup.datos.medidas}<br>
+🔢 Cantidad: ${presup.datos.cantidad}<br>
+🎨 Diseño: ${presup.datos.diseno}<br><br>
+Hacé clic acá para enviarnos estos datos por WhatsApp y te respondemos con el precio a la brevedad 👇<br><br>
+<a href="https://wa.me/5491159560072?text=${wa_msg}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:10px 18px;text-decoration:none;border-radius:4px;font-weight:bold;margin-top:6px;">📲 Enviar por WhatsApp</a>`;
+      }
+      if (presup.paso < 4) {
+        const resp = PASOS_PRESUP[presup.paso];
+        presup.paso++;
+        return resp;
+      }
+    }
+
+    // Detectar intención
+    if (/servicio|hacen|ofrecen|trabajan|que hacen|productos/i.test(t)) {
+      return SERVICIOS_MSG;
+    }
+    if (/entrega|demora|tarda|plazo|tiempo|días|dias|cuanto tarda/i.test(t)) {
+      return ENTREGA_MSG;
+    }
+    if (/presupuesto|precio|costo|cuanto sale|cuánto sale|cotiz|pedir|quiero/i.test(t)) {
+      presup.activo = true;
+      presup.paso = 1;
+      presup.datos = {};
+      return PASOS_PRESUP[0];
+    }
+    if (/hola|buenas|buen dia|buenas tardes|buenas noches|hey/i.test(t)) {
+      return '¡Hola! 👋 Bienvenido/a a <strong>Pezzella Publicidad</strong>. ¿En qué te puedo ayudar hoy?';
+    }
+    if (/gracias|gracias!/i.test(t)) {
+      return '¡De nada! 😊 Estamos para ayudarte. Si necesitás algo más, avisá.';
+    }
+    if (/instagram|ig|redes/i.test(t)) {
+      return '¡Seguinos en Instagram! 📸 <a href="https://www.instagram.com/pezzella_publicidad" target="_blank" style="color:var(--red)">@pezzella_publicidad</a> — ahí subimos trabajos y novedades.';
+    }
+    if (/whatsapp|contacto|hablar|llamar|escribir/i.test(t)) {
+      return '¡Por supuesto! Podés escribirnos por WhatsApp 👉 <a href="https://wa.me/5491159560072" target="_blank" style="color:var(--red)">11 5956-0072</a> y te respondemos a la brevedad.';
+    }
+
+    // Fallback
+    return '¡Gracias por tu mensaje! Para darte la mejor atención, escribinos directamente por WhatsApp 👉 <a href="https://wa.me/5491159560072" target="_blank" style="color:var(--red)">11 5956-0072</a> y te respondemos enseguida.';
+  }
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    const win = document.getElementById('chatbot-window');
+    document.getElementById('chat-icon-open').style.display = chatOpen ? 'none' : 'block';
+    document.getElementById('chat-icon-close').style.display = chatOpen ? 'block' : 'none';
+    chatOpen ? win.classList.add('open') : win.classList.remove('open');
+    if (chatOpen) document.getElementById('chat-input').focus();
+  }
+
+  function sendQuick(text) { document.getElementById('chat-input').value = text; sendMessage(); }
+
+  function getTime() { return new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); }
+
+  function appendMsg(html, role) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.innerHTML = `<div class="msg-bubble">${html}</div><div class="msg-time">${getTime()}</div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'msg bot chat-typing show';
+    div.id = 'typing-indicator';
+    div.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function hideTyping() { const t = document.getElementById('typing-indicator'); if (t) t.remove(); }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    appendMsg(text, 'user');
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      const reply = respuestaBot(text);
+      appendMsg(reply, 'bot');
+    }, 600);
+  }
+</script>
+</body>
+</html>
